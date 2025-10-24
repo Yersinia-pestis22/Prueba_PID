@@ -1,0 +1,24 @@
+{
+  "name": "prueba_pid",
+  "version": "1.0.0",
+  "description": "Interface Electron para control PID con Siemens",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "siemens",
+    "plc",
+    "snap7"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  },
+  "dependencies": {
+    "node-snap7": "^1.0.1"
+  }
+}
