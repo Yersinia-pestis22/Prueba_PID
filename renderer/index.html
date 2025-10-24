@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Control PID - Siemens</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: #111827;
+        color: #e5e7eb;
+      }
+
+      body {
+        margin: 0;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-height: 100vh;
+      }
+
+      header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 2rem;
+      }
+
+      .status {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .status-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 9999px;
+        background-color: #ef4444;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
+      }
+
+      .status-indicator.online {
+        background-color: #22c55e;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
+      }
+
+      main {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      section {
+        background: rgba(15, 23, 42, 0.8);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(12px);
+      }
+
+      section h2 {
+        margin-top: 0;
+        font-size: 1.25rem;
+      }
+
+      .controls {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      button {
+        appearance: none;
+        border: none;
+        border-radius: 9999px;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        color: #0f172a;
+        font-weight: 600;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+      }
+
+      button:active {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+
+      .btn-start {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #ecfdf5;
+      }
+
+      .btn-stop {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #fffbeb;
+      }
+
+      .btn-emergency {
+        background: linear-gradient(135deg, #ef4444, #b91c1c);
+        color: #fef2f2;
+      }
+
+      .analog-display {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .analog-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+
+      label {
+        font-weight: 600;
+      }
+
+      input[type='number'] {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(15, 23, 42, 0.6);
+        color: inherit;
+        font-size: 1rem;
+      }
+
+      input[type='number']:focus {
+        outline: none;
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+      }
+
+      .timestamp {
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+
+      footer {
+        margin-top: auto;
+        font-size: 0.9rem;
+        color: #64748b;
+      }
+
+      .simulation-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        background-color: rgba(59, 130, 246, 0.2);
+        color: #bae6fd;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Panel de Control PID</h1>
+      <div class="status">
+        <span class="status-indicator" id="status-indicator"></span>
+        <span id="status-text">Desconectado</span>
+        <span id="simulation-badge" class="simulation-badge" hidden>Simulación</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Controles digitales</h2>
+        <div class="controls">
+          <button class="btn-start" id="btn-start">Marcha</button>
+          <button class="btn-stop" id="btn-stop">Paro</button>
+          <button class="btn-emergency" id="btn-emergency">Paro de emergencia</button>
+        </div>
+      </section>
+
+      <section class="analog-display">
+        <h2>Señal analógica</h2>
+        <div>
+          <span class="analog-value" id="analog-value">0.00</span>
+          <div class="timestamp" id="analog-timestamp">--</div>
+        </div>
+        <div>
+          <label for="analog-input">Nuevo valor</label>
+          <input type="number" id="analog-input" step="0.01" />
+        </div>
+        <div class="controls">
+          <button id="btn-read-analog">Leer</button>
+          <button id="btn-write-analog">Escribir</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Configura las direcciones y DB en el archivo <code>README.md</code> o mediante variables de entorno.
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
